@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سولاريس كانيون | Solaris Canyon</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141c33;
+      --text: #f3f6ff;
+      --muted: #a9b4d0;
+      --accent: #38bdf8;
+      --accent2: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 960px; margin: auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; }
+    .brand { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    button.lang-btn { background: var(--card); color: var(--text); border: 1px solid #2b3963; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    .hero { background: linear-gradient(135deg, #162344, #0f172a); border: 1px solid #25345d; border-radius: 20px; padding: 36px 24px; text-align: center; margin-bottom: 28px; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { text-decoration: none; padding: 13px 22px; border-radius: 12px; font-weight: 700; display: inline-block; }
+    .btn-play { background: var(--accent); color: #06101c; }
+    .btn-dl { background: var(--accent2); color: #1a1102; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid #233158; border-radius: 16px; padding: 20px; }
+    .card h3 { margin-bottom: 8px; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 18px 0 32px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand" id="brand">سولاريس كانيون</div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+    </header>
+
+    <section class="hero">
+      <h1 id="title">هيا لنشارك المتعة معاً!</h1>
+      <p id="subtitle">لعب جماعي مع الأهل والأصدقاء، لعب فردي بدون إنترنت، وتحديات ومستويات في عوالم متعددة مع طائرة وباص ومترو تحت الأرض.</p>
+      <div class="actions">
+        <!-- غيّر ./play/ إلى رابط لعبتك المباشر -->
+        <a class="btn btn-play" id="playBtn" href="https://solaris-canyon.ai.studio/" target="_blank" rel="noopener noreferrer">العب الآن مباشرة</a>
+        <!-- ضع رابط تحميل ملف APK المباشر هنا -->
+<a class="btn btn-dl" id="dlBtn" href="https://github.com/ahmadasoliman123-dot/-solaris-canyon-/releases/download/v1.0.0/Solaris-Canyon.apk" download>تنزيل التطبيق (APK)</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 id="f1Title">🤼‍♂️ لعب جماعي</h3>
+        <p id="f1Desc">تحدّى أهلك وأصدقاءك في أجواء سريعة وممتعة وتنافسوا على أفضل النتائج.</p>
+      </div>
+      <div class="card">
+        <h3 id="f2Title">🚵 لعب فردي أوفلاين</h3>
+        <p id="f2Desc">استكشف الخرائط والمدن والمستويات في أي وقت ومن دون الحاجة لاتصال بالإنترنت.</p>
+      </div>
+      <div class="card">
+        <h3 id="f3Title">💪 تحديات ومستويات</h3>
+        <p id="f3Desc">تنقّل بين الخريطة الرئيسية والضواحي والمحلات، وجرّب الطائرة والباص والقطار تحت الأرض.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <h3 id="aboutTitle">شرح اللعبة والتحكم</h3>
+      <p id="aboutDesc">تجمع سولاريس كانيون بين الشوارع المنظمة، المحلات، الرحلات الساعية لمترو الأنفاق، والباص الداخلي. يمكنك تخصيص مكان وحجم وشفافية أزرار التحكم لتناسب اللعب بالعرض على الموبايل.</p>
+    </section>
+
+    <footer>
+      <span id="footerText">Solaris Canyon — موقع رسمي مجاني</span>
+    </footer>
+  </div>
+
+  <script>
+    let ar = true;
+    function toggleLang() {
+      ar = !ar;
+      document.documentElement.lang = ar ? "ar" : "en";
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+      langBtn.textContent = ar ? "English" : "العربية";
+      brand.textContent = ar ? "سولاريس كانيون" : "Solaris Canyon";
+      title.textContent = ar ? "هيا لنشارك المتعة معاً!" : "Let’s share the fun together!";
+      subtitle.textContent = ar
+        ? "لعب جماعي مع الأهل والأصدقاء، لعب فردي بدون إنترنت، وتحديات ومستويات في عوالم متعددة مع طائرة وباص ومترو تحت الأرض."
+        : "Multiplayer with family & friends, offline solo play, and challenges across maps with aircraft, bus, and subway.";
+      playBtn.textContent = ar ? "العب الآن مباشرة" : "Play Live";
+      dlBtn.textContent = ar ? "تنزيل التطبيق (APK)" : "Download App (APK)";
+      f1Title.textContent = ar ? "🤼‍♂️ لعب جماعي" : "🤼‍♂️ Multiplayer";
+      f1Desc.textContent = ar ? "تحدّى أهلك وأصدقاءك في أجواء سريعة وممتعة وتنافسوا على أفضل النتائج." : "Play with family and friends and compete for top scores.";
+      f2Title.textContent = ar ? "🚵 لعب فردي أوفلاين" : "🚵 Offline Solo";
+      f2Desc.textContent = ar ? "استكشف الخرائط والمدن والمستويات في أي وقت ومن دون الحاجة لاتصال بالإنترنت." : "Explore maps and levels anytime with no internet connection.";
+      f3Title.textContent = ar ? "💪 تحديات ومستويات" : "💪 Challenges & Levels";
+      f3Desc.textContent = ar ? "تنقّل بين الخريطة الرئيسية والضواحي والمحلات، وجرّب الطائرة والباص والقطار تحت الأرض." : "Switch across maps with aircraft, city bus, and underground metro.";
+      aboutTitle.textContent = ar ? "شرح اللعبة والتحكم" : "About & Controls";
+      aboutDesc.textContent = ar
+        ? "تجمع سولاريس كانيون بين الشوارع المنظمة، المحلات، الرحلات الساعية لمترو الأنفاق، والباص الداخلي. يمكنك تخصيص مكان وحجم وشفافية أزرار التحكم لتناسب اللعب بالعرض على الموبايل."
+        : "Solaris Canyon combines grid streets, shops, scheduled subway rides, and a city bus—with customizable button position, size, and opacity for landscape mobile play.";
+      footerText.textContent = ar ? "سولاريس كانيون — موقع رسمي مجاني" : "Solaris Canyon — Free Official Page";
+    }
+  </script>
+</body>
+</html>
